@@ -2,8 +2,9 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Za Nikolu</title>
+<title>Za tebe</title>
 
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -12,18 +13,27 @@
 
 <style>
 
-/* POZADINA */
-.bg{
+/* RESET */
+html, body {
+ margin:0;
+ padding:0;
+ height:100%;
+ overflow:hidden;
+ overflow-x:hidden; /* fiks za beli prostor */
+}
+
+/* POZADINA - fiksirana */
+.bg {
  position:fixed;
  inset:0;
- background:linear-gradient(160deg,#ff2d75,#ff6fa5,#ffd1e6);
+ background: linear-gradient(160deg, #ff2d75, #ff6fa5, #ffd1e6);
+ background-size: cover;
+ background-attachment: fixed; /* ključna promena */
  z-index:-2;
 }
 
-body{
- margin:0;
- height:100vh;
- overflow:hidden;
+/* BODY */
+body {
  font-family:'Montserrat',sans-serif;
  display:flex;
  justify-content:center;
@@ -38,7 +48,7 @@ body{
  opacity:0;
  transform:scale(.8);
  transition:1.2s;
- z-index:20; /* 👈 TEKST IZNAD SRCA */
+ z-index:20;
 }
 
 .show{
@@ -71,7 +81,7 @@ h1{
  position:fixed;
  inset:0;
  background:#ffd6e7;
- z-index:30; /* 👈 NAJVIŠI DOK TRAJE ANIMACIJA */
+ z-index:30;
  display:flex;
  justify-content:center;
  align-items:center;
@@ -80,6 +90,7 @@ h1{
  animation-delay:3s;
 }
 
+/* Poklopac */
 .flap{
  position:absolute;
  top:0;
@@ -131,25 +142,32 @@ h1{
  z-index:32;
 }
 
+/* ANIMACIJE */
 @keyframes openFlap{
  to{ transform:rotateX(180deg); }
 }
 
 @keyframes fadeOut{
- to{ opacity:0; visibility:hidden; }
+ to{
+   opacity:0;
+   transform:translateY(-120px);
+   visibility:hidden;
+ }
 }
 
 /* LEBDEĆA SRCA (IZA TEKSTA) */
 .heart{
  position:absolute;
  top:-40px;
- z-index:1; /* 👈 SRCA ISPOD TEKSTA */
+ z-index:1;
  opacity:0.6;
  animation:fall linear forwards;
 }
 
 @keyframes fall{
- to{ transform:translateY(110vh) rotate(360deg); }
+ to{
+   transform:translateY(110vh) rotate(360deg);
+ }
 }
 
 </style>
@@ -174,8 +192,7 @@ h1{
 <script>
 
 setTimeout(()=>{
- document.getElementById("content")
- .classList.add("show");
+ document.getElementById("content").classList.add("show");
  startHearts();
 },3200);
 
