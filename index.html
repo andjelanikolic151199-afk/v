@@ -5,11 +5,9 @@
 <title>Za tebe</title>
 
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
 
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+<!-- FONTOVI -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Montserrat:wght@300&display=swap" rel="stylesheet">
 
 <style>
 
@@ -19,22 +17,22 @@ html, body {
  padding:0;
  height:100%;
  overflow:hidden;
- overflow-x:hidden; /* fiks za beli prostor */
+ overflow-x:hidden;
 }
 
-/* POZADINA - fiksirana */
+/* POZADINA */
 .bg {
  position:fixed;
  inset:0;
  background: linear-gradient(160deg, #ff2d75, #ff6fa5, #ffd1e6);
  background-size: cover;
- background-attachment: fixed; /* ključna promena */
+ background-attachment: fixed;
  z-index:-2;
 }
 
 /* BODY */
 body {
- font-family:'Montserrat',sans-serif;
+ font-family:'Poppins', sans-serif;
  display:flex;
  justify-content:center;
  align-items:center;
@@ -76,6 +74,17 @@ h1{
  margin-top:5px;
 }
 
+/* VOLIM TE - štampani, tanki, razmak između slova */
+.love-text{
+ margin-top:15px;
+ font-family:'Montserrat', sans-serif;
+ font-weight:300;
+ font-size: clamp(28px,5vw,48px);
+ color:white;
+ letter-spacing:5px;
+ text-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
 /* KOVERTA */
 .envelope{
  position:fixed;
@@ -86,8 +95,8 @@ h1{
  justify-content:center;
  align-items:center;
  flex-direction:column;
- animation:fadeOut 1.5s forwards;
- animation-delay:3s;
+ animation:fadeOut 0.8s forwards; /* brže */
+ animation-delay:1.5s; /* nestaje odmah posle otvaranja */
 }
 
 /* Poklopac */
@@ -106,7 +115,15 @@ h1{
  backface-visibility:hidden;
 }
 
-/* CSS SRCE */
+/* PEČAT */
+.seal{
+ width:80px;
+ height:80px;
+ color:#ff3b6b;
+ z-index:32;
+}
+
+/* CSS SRCE unutar pečata */
 .heart-shape{
  position:relative;
  width:100%;
@@ -114,7 +131,6 @@ h1{
  background:currentColor;
  transform:rotate(-45deg);
 }
-
 .heart-shape::before,
 .heart-shape::after{
  content:"";
@@ -124,22 +140,13 @@ h1{
  background:currentColor;
  border-radius:50%;
 }
-
 .heart-shape::before{
  top:-50%;
  left:0;
 }
-
 .heart-shape::after{
  left:50%;
  top:0;
-}
-
-.seal{
- width:80px;
- height:80px;
- color:#ff3b6b;
- z-index:32;
 }
 
 /* ANIMACIJE */
@@ -147,10 +154,10 @@ h1{
  to{ transform:rotateX(180deg); }
 }
 
+/* Fade koverte i pečata glatko, bez pomeranja */
 @keyframes fadeOut{
  to{
    opacity:0;
-   transform:translateY(-120px);
    visibility:hidden;
  }
 }
@@ -176,54 +183,55 @@ h1{
 
 <div class="bg"></div>
 
+<!-- SADRŽAJ ČESTITKE -->
 <div class="content" id="content">
-<h1>SREĆAN DAN ZALJUBLJENIH</h1>
-<div class="names">Andjela i Nikola</div>
-<div class="date">04.10.2025.</div>
+  <h1>SREĆAN DAN ZALJUBLJENIH</h1>
+  <div class="names">Andjela i Nikola</div>
+  <div class="date">04.10.2025.</div>
+  <div class="love-text">VOLIM TE</div>
 </div>
 
-<div class="envelope">
-<div class="seal">
-  <div class="heart-shape"></div>
-</div>
-<div class="flap"></div>
+<!-- KOVERTA + PEČAT -->
+<div class="envelope" id="envelope">
+  <div class="seal" id="seal">
+    <div class="heart-shape"></div>
+  </div>
+  <div class="flap"></div>
 </div>
 
 <script>
-
 setTimeout(()=>{
- document.getElementById("content").classList.add("show");
- startHearts();
+  // Pokaži sadržaj
+  document.getElementById("content").classList.add("show");
+  startHearts();
 },3200);
 
-/* GENERATOR CSS SRCA */
+/* GENERATOR LEBDEĆIH CSS SRCA */
 function startHearts(){
- setInterval(()=>{
+  setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.className="heart";
 
-   let heart=document.createElement("div");
-   heart.className="heart";
+    let size=18+Math.random()*40;
+    heart.style.width=size+"px";
+    heart.style.height=size+"px";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(4+Math.random()*4)+"s";
 
-   let size=18+Math.random()*40;
-   heart.style.width=size+"px";
-   heart.style.height=size+"px";
-   heart.style.left=Math.random()*100+"vw";
-   heart.style.animationDuration=(4+Math.random()*4)+"s";
+    let hue=330+Math.random()*30;
+    heart.style.color="hsl("+hue+",85%,60%)";
 
-   let hue=330+Math.random()*30;
-   heart.style.color="hsl("+hue+",85%,60%)";
+    let shape=document.createElement("div");
+    shape.className="heart-shape";
 
-   let shape=document.createElement("div");
-   shape.className="heart-shape";
+    heart.appendChild(shape);
+    document.body.appendChild(heart);
 
-   heart.appendChild(shape);
-   document.body.appendChild(heart);
-
-   setTimeout(()=>heart.remove(),8000);
-
- },200);
+    setTimeout(()=>heart.remove(),8000);
+  },200);
 }
-
 </script>
 
 </body>
 </html>
+
